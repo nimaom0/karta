@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T06:05+03:00",
+ "updated": "2026-12-15T06:45+03:00",
  "projects": [
   {
    "id": "spx",
@@ -298,18 +298,18 @@
    "project": "kw",
    "type": "task",
    "title": "Почта, телефон, Google-таблица доступов",
-   "status": "waiting",
-   "note": "Ждём решения Коли по почте и номеру",
+   "status": "done",
+   "note": "Почта и номер есть, таблица ImgCwork с листом «Сравнение»",
    "added": "2026-12-15",
-   "done": null
+   "done": "2026-12-15"
   },
   {
    "id": "kw3",
    "project": "kw",
    "type": "task",
    "title": "Регистрация на биржах",
-   "status": "todo",
-   "note": "Kwork, FL.ru, Freelance.ru, Workzilla, YouDo, Профи.ру, Weblancer",
+   "status": "waiting",
+   "note": "Есть Kwork и Workzilla. FL.ru: капча, Freelance.ru: фамилия, нужен Коля",
    "added": "2026-12-15",
    "done": null
   },
@@ -318,18 +318,18 @@
    "project": "kw",
    "type": "task",
    "title": "Разведка конкурентов: 5-10 запросов × 15-20 продавцов",
-   "status": "todo",
-   "note": "C:\\ClaudeCode\\Kwork-Images\\research",
+   "status": "done",
+   "note": "Kwork, FL.ru, Freelance.ru, 99uslug; итог в ANALIZ.md",
    "added": "2026-12-15",
-   "done": null
+   "done": "2026-12-15"
   },
   {
    "id": "kw5",
    "project": "kw",
    "type": "task",
    "title": "Условия размещения и объявления (тексты, обложки)",
-   "status": "todo",
-   "note": "",
+   "status": "doing",
+   "note": "Условия и черновики заголовков готовы, ждём выбора Коли; дальше портфолио и обложки",
    "added": "2026-12-15",
    "done": null
   },
