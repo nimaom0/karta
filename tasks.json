@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T03:50+03:00",
+ "updated": "2026-12-15T04:05+03:00",
  "projects": [
   {
    "id": "spx",
@@ -40,6 +40,11 @@
    "id": "ai",
    "name": "ИИ-автоматизация для бизнеса",
    "emoji": "🤖"
+  },
+  {
+   "id": "kw",
+   "name": "Фриланс: картинки на биржах",
+   "emoji": "🖼️"
   }
  ],
  "items": [
@@ -262,6 +267,14 @@
    "note": "",
    "added": "2026-12-15",
    "done": null
-  }
+  },
+  {"id": "kw1", "project": "kw", "type": "task", "title": "Профиль Dolphin JOB2 с прокси от JOB", "status": "done", "note": "id 909531629", "added": "2026-12-15", "done": "2026-12-15"},
+  {"id": "kw2", "project": "kw", "type": "task", "title": "Почта, телефон, Google-таблица доступов", "status": "waiting", "note": "Ждём решения Коли по почте и номеру", "added": "2026-12-15", "done": null},
+  {"id": "kw3", "project": "kw", "type": "task", "title": "Регистрация на биржах", "status": "todo", "note": "Kwork, FL.ru, Freelance.ru, Workzilla, YouDo, Профи.ру, Weblancer", "added": "2026-12-15", "done": null},
+  {"id": "kw4", "project": "kw", "type": "task", "title": "Разведка конкурентов: 5-10 запросов × 15-20 продавцов", "status": "todo", "note": "C:\\ClaudeCode\\Kwork-Images\\research", "added": "2026-12-15", "done": null},
+  {"id": "kw5", "project": "kw", "type": "task", "title": "Условия размещения и объявления (тексты, обложки)", "status": "todo", "note": "", "added": "2026-12-15", "done": null},
+  {"id": "kw6", "project": "kw", "type": "task", "title": "Запуск кампании и отслеживание по кабинетам", "status": "todo", "note": "", "added": "2026-12-15", "done": null},
+  {"id": "kw7", "project": "kw", "type": "task", "title": "Ответы клиентам и генерация по заказам", "status": "todo", "note": "После регламента с Колей", "added": "2026-12-15", "done": null},
+  {"id": "kw8", "project": "kw", "type": "idea", "title": "Avito: отдельный навык", "status": "todo", "note": "Подключаем с Колей позже", "added": "2026-12-15", "done": null}
  ]
 }
