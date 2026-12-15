@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T06:45+03:00",
+ "updated": "2026-12-15T14:52+03:00",
  "projects": [
   {
    "id": "spx",
@@ -308,10 +308,10 @@
    "project": "kw",
    "type": "task",
    "title": "Регистрация на биржах",
-   "status": "waiting",
-   "note": "Есть Kwork и Workzilla. FL.ru: капча, Freelance.ru: фамилия, нужен Коля",
+   "status": "done",
+   "note": "FL.ru, Freelance.ru, Kwork, Workzilla",
    "added": "2026-12-15",
-   "done": null
+   "done": "2026-12-15"
   },
   {
    "id": "kw4",
@@ -329,7 +329,7 @@
    "type": "task",
    "title": "Условия размещения и объявления (тексты, обложки)",
    "status": "doing",
-   "note": "Условия и черновики заголовков готовы, ждём выбора Коли; дальше портфолио и обложки",
+   "note": "Портфолио готово, 2 объявления на Freelance.ru; FL.ru ждёт самозанятость, Kwork последним",
    "added": "2026-12-15",
    "done": null
   },
@@ -338,8 +338,8 @@
    "project": "kw",
    "type": "task",
    "title": "Запуск кампании и отслеживание по кабинетам",
-   "status": "todo",
-   "note": "",
+   "status": "doing",
+   "note": "Отслеживание начато: tracking.csv",
    "added": "2026-12-15",
    "done": null
   },
