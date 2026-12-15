@@ -6,77 +6,105 @@
 <meta name="color-scheme" content="dark light">
 <title>Дорожная карта</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=PT+Mono&display=swap" rel="stylesheet">
 <style>
 :root{
-  /* запасная тёмная тема; в Telegram перекрывается themeParams */
-  --bg:#141d29; --bg2:#1b2735; --card:#1b2735; --ink:#dbe7f4; --hint:#8ea3ba;
-  --line:#2f4258; --accent:#4f8fd6; --accent-ink:#ffffff;
-  --st-doing:#4f8fd6; --st-waiting:#e0913a; --st-todo:#8ea3ba; --st-done:#3fa56b; --st-idea:#a37fe0;
-  font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif; color:var(--ink);
+  --bg:#0c0904; --panel:#140f06; --ink:#ffb43a; --dim:#a06c1e; --faint:#3a2a10; --hot:#ffe08a;
+  --st-doing:#5fd7ff; --st-waiting:#ff6b4a; --st-todo:#a06c1e; --st-done:#7dff6a; --st-idea:#d68cff;
+  --pix:'Press Start 2P',monospace; --mono:'PT Mono',Consolas,'Courier New',monospace;
+  font-family:var(--mono); color:var(--ink);
 }
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink)}
-body{min-height:100vh;padding:0 0 calc(24px + env(safe-area-inset-bottom))}
-button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
-button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+body{min-height:100vh;padding:0 0 calc(28px + env(safe-area-inset-bottom));text-shadow:0 0 6px rgba(255,170,40,.45);
+  background:radial-gradient(ellipse at 50% 0%,#1d1407 0%,var(--bg) 70%) fixed}
+/* развёртка и виньетка ЭЛТ */
+body:before{content:'';position:fixed;inset:0;pointer-events:none;z-index:50;
+  background:repeating-linear-gradient(to bottom,rgba(0,0,0,0) 0 2px,rgba(0,0,0,.28) 2px 3px)}
+body:after{content:'';position:fixed;inset:0;pointer-events:none;z-index:51;box-shadow:inset 0 0 90px rgba(0,0,0,.85);
+  animation:flick 6s infinite steps(1)}
+@keyframes flick{0%,97%{opacity:1}98%{opacity:.85}99%{opacity:1}}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;text-shadow:inherit}
+button:focus-visible{outline:2px dashed var(--hot);outline-offset:2px}
 
-header{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 14px 0}
-.top{display:flex;align-items:center;gap:10px}
-.top h1{margin:0;font-size:19px;font-weight:700;flex:1;line-height:1.2}
-.upd{font-size:12px;color:var(--hint);margin-top:2px;font-weight:400}
-.refresh{background:var(--bg2);border:1px solid var(--line);border-radius:9px;padding:8px 12px;font-size:13px;font-weight:600;color:var(--accent);white-space:nowrap}
-.refresh:active{opacity:.6}
-.refresh.busy{opacity:.5;pointer-events:none}
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 12px 0;border-bottom:2px solid var(--ink)}
+.bar{display:flex;align-items:center;justify-content:space-between;background:var(--ink);color:var(--bg);text-shadow:none;
+  font-family:var(--pix);font-size:9px;padding:5px 7px;letter-spacing:.5px}
+.bar i{font-style:normal;opacity:.75}
+.top{display:flex;align-items:flex-end;gap:10px;margin-top:10px}
+.top h1{margin:0;flex:1;font-family:var(--pix);font-size:15px;line-height:1.5;color:var(--hot);text-transform:uppercase}
+.cur{display:inline-block;width:.6em;height:1em;background:var(--hot);vertical-align:-2px;margin-left:4px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.upd{font-family:var(--mono);font-size:12px;color:var(--dim);margin-top:4px;text-transform:none}
+.refresh{border:2px solid var(--ink);padding:7px 9px;font-family:var(--pix);font-size:9px;white-space:nowrap;box-shadow:3px 3px 0 var(--faint)}
+.refresh:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--faint)}
+.refresh.busy{opacity:.45;pointer-events:none}
 
-.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:12px 0 10px}
-.stat{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:8px 4px 7px;text-align:center;border-top:3px solid var(--c)}
-.stat b{display:block;font-size:20px;line-height:1.1}
-.stat span{display:block;font-size:10.5px;color:var(--hint);margin-top:3px;line-height:1.15}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin:12px 0 10px;border:2px solid var(--ink)}
+.stat{padding:8px 2px 7px;text-align:center;border-right:2px solid var(--ink)}
+.stat:last-child{border-right:0}
+.stat b{display:block;font-family:var(--pix);font-size:15px;line-height:1.2;color:var(--c);text-shadow:0 0 8px var(--c)}
+.stat span{display:block;font-size:11px;color:var(--dim);margin-top:5px;line-height:1.1}
+.prog{font-size:13px;color:var(--dim);margin:-2px 0 10px;white-space:nowrap;overflow:hidden}
+.prog b{color:var(--st-done);font-weight:400;text-shadow:0 0 6px var(--st-done)}
 
-.tabs{display:flex;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:3px;gap:3px}
-.tab{flex:1;padding:8px 4px;border-radius:8px;font-size:14px;font-weight:600;color:var(--hint)}
-.tab.on{background:var(--accent);color:var(--accent-ink)}
-.tab small{font-weight:500;opacity:.8}
+.tabs{display:flex;gap:6px}
+.tab{flex:1;padding:8px 2px;border:2px solid var(--dim);color:var(--dim);font-family:var(--pix);font-size:8.5px;line-height:1.6}
+.tab .k{display:block;color:var(--dim);opacity:.6;font-size:7px;margin-bottom:2px}
+.tab.on{background:var(--ink);border-color:var(--ink);color:var(--bg);text-shadow:none}
+.tab.on .k{color:#6b4810}
 
-.chips{display:flex;gap:6px;overflow-x:auto;padding:10px 0 10px;scrollbar-width:none;border-bottom:1px solid var(--line)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:10px 0;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
-.chip{flex:0 0 auto;background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:6px 11px;font-size:13px;white-space:nowrap;color:var(--ink)}
-.chip.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.chip{flex:0 0 auto;border:1px dashed var(--dim);padding:5px 9px;font-size:13px;white-space:nowrap;color:var(--dim)}
+.chip.on{border-style:solid;border-color:var(--hot);color:var(--hot)}
+.chip.on:before{content:'> '}
 
-main{padding:4px 14px 0}
-.group{margin-top:14px}
-.gh{display:flex;align-items:baseline;gap:8px;margin:0 2px 7px;font-size:15px;font-weight:700}
-.gh .cnt{font-size:12px;font-weight:500;color:var(--hint)}
+main{padding:2px 12px 0}
+.group{margin-top:16px}
+.gh{font-family:var(--pix);font-size:10px;line-height:1.6;margin:0 0 8px;color:var(--hot);text-transform:uppercase;display:flex;gap:8px;align-items:baseline}
+.gh:before{content:'■'}
+.gh .cnt{font-family:var(--mono);font-size:12px;color:var(--dim);text-transform:none;margin-left:auto;white-space:nowrap}
 
-.item{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:10px;padding:10px 12px;margin-bottom:7px}
-.row{display:flex;gap:10px;align-items:flex-start}
-.title{flex:1;font-size:15px;line-height:1.3;overflow-wrap:anywhere}
-.note{font-size:13px;color:var(--hint);margin-top:4px;line-height:1.35;overflow-wrap:anywhere}
-.meta{font-size:12px;color:var(--hint);margin-top:5px}
-.badge{flex:0 0 auto;font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:12px;color:var(--c);background:color-mix(in srgb,var(--c) 16%,transparent);border:1px solid color-mix(in srgb,var(--c) 45%,transparent);white-space:nowrap;margin-top:1px}
-.item.done .title{color:var(--hint);text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--hint) 60%,transparent)}
+.item{border:1px solid var(--faint);border-left:3px solid var(--c);background:var(--panel);padding:9px 10px;margin-bottom:6px}
+.row{display:flex;gap:8px;align-items:flex-start}
+.box{flex:0 0 auto;color:var(--c);text-shadow:0 0 6px var(--c)}
+.title{flex:1;font-size:15px;line-height:1.35;overflow-wrap:anywhere}
+.note{font-size:13px;color:var(--dim);margin:4px 0 0 30px;line-height:1.4;overflow-wrap:anywhere}
+.note:before{content:'// '}
+.meta{font-size:12px;color:var(--dim);margin:5px 0 0 30px}
+.badge{flex:0 0 auto;font-family:var(--pix);font-size:7px;line-height:1;padding:5px 5px 4px;background:var(--c);color:var(--bg);text-shadow:none;white-space:nowrap;margin-top:2px;text-transform:uppercase}
+.item.waiting .badge{animation:blink 1.2s steps(1) infinite}
+.item.done{opacity:.75}
+.item.done .title{text-decoration:line-through;text-decoration-color:var(--dim)}
 
 details.donebox{margin:2px 0 4px}
-details.donebox summary{list-style:none;cursor:pointer;font-size:13px;color:var(--hint);padding:6px 4px;user-select:none}
+details.donebox summary{list-style:none;cursor:pointer;font-size:13px;color:var(--dim);padding:6px 2px;user-select:none}
 details.donebox summary::-webkit-details-marker{display:none}
-details.donebox summary:before{content:'▸ ';display:inline-block;width:14px}
-details.donebox[open] summary:before{content:'▾ '}
+details.donebox summary:before{content:'[+] '}
+details.donebox[open] summary:before{content:'[-] '}
 
-.empty{color:var(--hint);text-align:center;padding:40px 10px;font-size:14px;line-height:1.5}
-.err{background:color-mix(in srgb,var(--st-waiting) 14%,transparent);border:1px solid var(--st-waiting);border-radius:10px;padding:12px;margin-top:14px;font-size:14px;line-height:1.4}
+.empty{color:var(--dim);text-align:center;padding:40px 10px;font-size:14px;line-height:1.6}
+.err{border:2px solid var(--st-waiting);color:var(--st-waiting);padding:12px;margin-top:14px;font-size:14px;line-height:1.5}
+.err:before{content:'*** ОШИБКА ***';display:block;font-family:var(--pix);font-size:9px;margin-bottom:8px}
+footer{font-size:11px;color:var(--dim);opacity:.55;text-align:center;margin-top:22px}
 </style>
 </head>
 <body>
 <header>
+  <div class="bar"><span>C:\JARVIS\KARTA.EXE</span><i id="clock">--:--</i></div>
   <div class="top">
-    <h1>🗺️ Дорожная карта<div class="upd" id="upd">Загружаю…</div></h1>
-    <button class="refresh" id="refresh" type="button">⟳ Обновить</button>
+    <h1>Дорожная карта<span class="cur"></span><div class="upd" id="upd">ЗАГРУЗКА...</div></h1>
+    <button class="refresh" id="refresh" type="button">ОБНОВИТЬ</button>
   </div>
   <div class="stats" id="stats"></div>
+  <div class="prog" id="prog"></div>
   <div class="tabs" id="tabs" role="tablist"></div>
   <div class="chips" id="chips"></div>
 </header>
 <main id="main"></main>
+<footer>(C) 1987-2026 JARVIS SYSTEMS · 640K ХВАТИТ ВСЕМ</footer>
 
 <script>
 'use strict';
@@ -87,25 +115,16 @@ const ST = {
   todo:   {word:'Не начато', c:'var(--st-todo)',    order:2},
   done:   {word:'Сделано',   c:'var(--st-done)',    order:3}
 };
-const TABS = [['tasks','Задачи'],['ideas','Идеи'],['done','Сделано']];
+const TABS = [['tasks','ЗАДАЧИ','F1'],['ideas','ИДЕИ','F2'],['done','ГОТОВО','F3']];
 let data = null, tab = 'tasks', proj = 'all';
 
 /* ---------- Telegram ---------- */
 function applyTheme(){
-  if(!tg) return;
-  const p = tg.themeParams || {}, r = document.documentElement.style;
-  const map = {bg_color:'--bg', secondary_bg_color:'--bg2', section_bg_color:'--card', text_color:'--ink',
-               hint_color:'--hint', button_color:'--accent', button_text_color:'--accent-ink', section_separator_color:'--line'};
-  for(const k in map) if(p[k]) r.setProperty(map[k], p[k]);
-  if(p.bg_color && !p.section_separator_color) r.setProperty('--line', 'color-mix(in srgb,'+(p.hint_color||'#888')+' 30%,transparent)');
-  if(p.bg_color && !p.section_bg_color && p.secondary_bg_color) r.setProperty('--card', p.secondary_bg_color);
-  if(tg.colorScheme) document.querySelector('meta[name=color-scheme]').content = tg.colorScheme;
-  try{ if(p.bg_color){ tg.setHeaderColor(p.bg_color); tg.setBackgroundColor(p.bg_color); } }catch(e){}
+  try{ tg.setHeaderColor('#0c0904'); tg.setBackgroundColor('#0c0904'); }catch(e){}
 }
 if(tg){
   try{ tg.ready(); tg.expand(); }catch(e){}
   applyTheme();
-  try{ tg.onEvent('themeChanged', applyTheme); }catch(e){}
 }
 
 /* ---------- helpers ---------- */
@@ -131,13 +150,15 @@ function renderStats(){
     stat(cnt('doing'),'в работе',ST.doing.c) + stat(cnt('waiting'),'ждут тебя',ST.waiting.c) +
     stat(cnt('todo'),'не начато',ST.todo.c) + stat(cnt('done'),'сделано',ST.done.c) +
     stat(byProj(ideas()).filter(i => i.status !== 'done').length,'идей','var(--st-idea)');
+  const all = t.length, done = cnt('done'), W = 20, f = all ? Math.round(done / all * W) : 0;
+  $('prog').innerHTML = `ПРОГРЕСС [<b>${'█'.repeat(f)}</b>${'░'.repeat(W - f)}] ${all ? Math.round(done / all * 100) : 0}%`;
 }
 function renderTabs(){
   const n = {tasks: byProj(tasks()).filter(i => i.status !== 'done').length,
              ideas: byProj(ideas()).filter(i => i.status !== 'done').length,
              done:  byProj(data.items).filter(i => i.status === 'done').length};
-  $('tabs').innerHTML = TABS.map(([k,w]) =>
-    `<button class="tab${k===tab?' on':''}" role="tab" aria-selected="${k===tab}" data-tab="${k}">${w} <small>${n[k]}</small></button>`).join('');
+  $('tabs').innerHTML = TABS.map(([k,w,f]) =>
+    `<button class="tab${k===tab?' on':''}" role="tab" aria-selected="${k===tab}" data-tab="${k}"><span class="k">${f}</span>${w}:${n[k]}</button>`).join('');
 }
 function renderChips(){
   const used = new Set(data.items.map(i => i.project));
@@ -154,8 +175,9 @@ function card(i, opts = {}){
   if(opts.showProj){ const p = projOf(i.project); meta.push(esc(p.emoji+' '+shortName(p.name))); }
   if(i.status === 'done' && i.done) meta.push('сделано '+fmtDay(i.done));
   else if(opts.showAdded && i.added) meta.push('добавлено '+fmtDay(i.added));
-  return `<div class="item${i.status==='done'?' done':''}" style="--c:${c}">
-    <div class="row"><div class="title">${esc(i.title)}</div><span class="badge" style="--c:${c}">${word}</span></div>
+  const box = i.status === 'done' ? '[x]' : isIdea ? '[?]' : i.status === 'doing' ? '[>]' : i.status === 'waiting' ? '[!]' : '[ ]';
+  return `<div class="item ${esc(i.status)}" style="--c:${c}">
+    <div class="row"><span class="box">${box}</span><div class="title">${esc(i.title)}</div><span class="badge" style="--c:${c}">${word}</span></div>
     ${i.note ? `<div class="note">${esc(i.note)}</div>` : ''}
     ${meta.length ? `<div class="meta">${meta.join(' · ')}</div>` : ''}
   </div>`;
@@ -174,7 +196,7 @@ function renderMain(){
       const mine = list.filter(i => i.project === p.id);
       const open = mine.filter(i => i.status !== 'done').sort((a,b) => (ST[a.status]||ST.todo).order - (ST[b.status]||ST.todo).order);
       const done = mine.filter(i => i.status === 'done').sort((a,b) => String(b.done).localeCompare(String(a.done)));
-      html += `<section class="group">${groupHead(p, open.length ? open.length+' в плане' : 'всё сделано')}` + open.map(i => card(i)).join('');
+      html += `<section class="group">${groupHead(p, open.length ? open.length+' в плане' : 'всё готово')}` + open.map(i => card(i)).join('');
       if(done.length) html += `<details class="donebox"><summary>Сделано: ${done.length}</summary>${done.map(i => card(i)).join('')}</details>`;
       html += `</section>`;
     }
@@ -217,6 +239,8 @@ async function load(){
   }finally{ b.classList.remove('busy'); }
 }
 $('refresh').onclick = load;
+const tick = () => { const d = new Date(); $('clock').textContent = String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0'); };
+tick(); setInterval(tick, 10000);
 $('tabs').onclick = e => { const t = e.target.closest('[data-tab]'); if(t){ tab = t.dataset.tab; render(); window.scrollTo(0,0); } };
 $('chips').onclick = e => { const c = e.target.closest('[data-proj]'); if(c){ proj = c.dataset.proj; render(); } };
 load();
