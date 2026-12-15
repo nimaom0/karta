@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T04:05+03:00",
+ "updated": "2026-12-15T04:07+03:00",
  "projects": [
   {
    "id": "spx",
@@ -15,6 +15,11 @@
    "id": "vid",
    "name": "Видео под ключ",
    "emoji": "🎬"
+  },
+  {
+   "id": "kwork",
+   "name": "Кворк: картинки и оживление фото",
+   "emoji": "🖼️"
   },
   {
    "id": "voice",
@@ -268,13 +273,165 @@
    "added": "2026-12-15",
    "done": null
   },
-  {"id": "kw1", "project": "kw", "type": "task", "title": "Профиль Dolphin JOB2 с прокси от JOB", "status": "done", "note": "id 909531629", "added": "2026-12-15", "done": "2026-12-15"},
-  {"id": "kw2", "project": "kw", "type": "task", "title": "Почта, телефон, Google-таблица доступов", "status": "waiting", "note": "Ждём решения Коли по почте и номеру", "added": "2026-12-15", "done": null},
-  {"id": "kw3", "project": "kw", "type": "task", "title": "Регистрация на биржах", "status": "todo", "note": "Kwork, FL.ru, Freelance.ru, Workzilla, YouDo, Профи.ру, Weblancer", "added": "2026-12-15", "done": null},
-  {"id": "kw4", "project": "kw", "type": "task", "title": "Разведка конкурентов: 5-10 запросов × 15-20 продавцов", "status": "todo", "note": "C:\\ClaudeCode\\Kwork-Images\\research", "added": "2026-12-15", "done": null},
-  {"id": "kw5", "project": "kw", "type": "task", "title": "Условия размещения и объявления (тексты, обложки)", "status": "todo", "note": "", "added": "2026-12-15", "done": null},
-  {"id": "kw6", "project": "kw", "type": "task", "title": "Запуск кампании и отслеживание по кабинетам", "status": "todo", "note": "", "added": "2026-12-15", "done": null},
-  {"id": "kw7", "project": "kw", "type": "task", "title": "Ответы клиентам и генерация по заказам", "status": "todo", "note": "После регламента с Колей", "added": "2026-12-15", "done": null},
-  {"id": "kw8", "project": "kw", "type": "idea", "title": "Avito: отдельный навык", "status": "todo", "note": "Подключаем с Колей позже", "added": "2026-12-15", "done": null}
+  {
+   "id": "kw1",
+   "project": "kw",
+   "type": "task",
+   "title": "Профиль Dolphin JOB2 с прокси от JOB",
+   "status": "done",
+   "note": "id 909531629",
+   "added": "2026-12-15",
+   "done": "2026-12-15"
+  },
+  {
+   "id": "kw2",
+   "project": "kw",
+   "type": "task",
+   "title": "Почта, телефон, Google-таблица доступов",
+   "status": "waiting",
+   "note": "Ждём решения Коли по почте и номеру",
+   "added": "2026-12-15",
+   "done": null
+  },
+  {
+   "id": "kw3",
+   "project": "kw",
+   "type": "task",
+   "title": "Регистрация на биржах",
+   "status": "todo",
+   "note": "Kwork, FL.ru, Freelance.ru, Workzilla, YouDo, Профи.ру, Weblancer",
+   "added": "2026-12-15",
+   "done": null
+  },
+  {
+   "id": "kw4",
+   "project": "kw",
+   "type": "task",
+   "title": "Разведка конкурентов: 5-10 запросов × 15-20 продавцов",
+   "status": "todo",
+   "note": "C:\\ClaudeCode\\Kwork-Images\\research",
+   "added": "2026-12-15",
+   "done": null
+  },
+  {
+   "id": "kw5",
+   "project": "kw",
+   "type": "task",
+   "title": "Условия размещения и объявления (тексты, обложки)",
+   "status": "todo",
+   "note": "",
+   "added": "2026-12-15",
+   "done": null
+  },
+  {
+   "id": "kw6",
+   "project": "kw",
+   "type": "task",
+   "title": "Запуск кампании и отслеживание по кабинетам",
+   "status": "todo",
+   "note": "",
+   "added": "2026-12-15",
+   "done": null
+  },
+  {
+   "id": "kw7",
+   "project": "kw",
+   "type": "task",
+   "title": "Ответы клиентам и генерация по заказам",
+   "status": "todo",
+   "note": "После регламента с Колей",
+   "added": "2026-12-15",
+   "done": null
+  },
+  {
+   "id": "kw8",
+   "project": "kw",
+   "type": "idea",
+   "title": "Avito: отдельный навык",
+   "status": "todo",
+   "note": "Подключаем с Колей позже",
+   "added": "2026-12-15",
+   "done": null
+  },
+  {
+   "id": "kwork-1",
+   "project": "kwork",
+   "type": "task",
+   "title": "Зарегистрироваться на биржах фриланса",
+   "status": "todo",
+   "note": "Kwork и другие; ведём в ветке «Кворк Картинки»",
+   "added": "2026-12-15",
+   "done": null
+  },
+  {
+   "id": "kwork-2",
+   "project": "kwork",
+   "type": "task",
+   "title": "Услуги: генерация картинок и оживление фото",
+   "status": "todo",
+   "note": "ChatGPT, Gemini, позже Higgsfield",
+   "added": "2026-12-15",
+   "done": null
+  },
+  {
+   "id": "vid-1",
+   "project": "vid",
+   "type": "task",
+   "title": "20 пробных генераций к утру",
+   "status": "doing",
+   "note": "Идёт в ветке «Видосы»",
+   "added": "2026-12-15",
+   "done": null
+  },
+  {
+   "id": "ai-1",
+   "project": "ai",
+   "type": "idea",
+   "title": "Сайты для малого бизнеса по готовому демо",
+   "status": "todo",
+   "note": "Проект WebSite, лиды из 2ГИС",
+   "added": "2026-12-15",
+   "done": null
+  },
+  {
+   "id": "ai-2",
+   "project": "ai",
+   "type": "idea",
+   "title": "Ведение Авито под ключ для чужого бизнеса",
+   "status": "todo",
+   "note": "Опыт бухгалтерии и мусора",
+   "added": "2026-12-15",
+   "done": null
+  },
+  {
+   "id": "ai-3",
+   "project": "ai",
+   "type": "idea",
+   "title": "Расшифровка звонков и выжимка в таблицу как услуга",
+   "status": "todo",
+   "note": "Запись звонков уже есть",
+   "added": "2026-12-15",
+   "done": null
+  },
+  {
+   "id": "ai-4",
+   "project": "ai",
+   "type": "idea",
+   "title": "Telegram-боты и Mini App для малого бизнеса",
+   "status": "todo",
+   "note": "Запись, прайс, заявки",
+   "added": "2026-12-15",
+   "done": null
+  },
+  {
+   "id": "ai-5",
+   "project": "ai",
+   "type": "idea",
+   "title": "Мониторинг заказов на биржах с готовыми откликами",
+   "status": "todo",
+   "note": "Jarvis находит, Коля утверждает",
+   "added": "2026-12-15",
+   "done": null
+  }
  ]
 }
