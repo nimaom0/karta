@@ -158,30 +158,30 @@
    "project": "map",
    "type": "task",
    "title": "Сделать Mini App",
-   "status": "doing",
+   "status": "done",
    "note": "",
    "added": "2026-12-15",
-   "done": null
+   "done": "2026-12-15"
   },
   {
    "id": "map2",
    "project": "map",
    "type": "task",
    "title": "Подключить GitHub и выложить",
-   "status": "waiting",
-   "note": "Нужен вход в GitHub",
+   "status": "done",
+   "note": "Аккаунт nimaom0, сайт nimaom0.github.io/karta",
    "added": "2026-12-15",
-   "done": null
+   "done": "2026-12-15"
   },
   {
    "id": "map3",
    "project": "map",
    "type": "task",
    "title": "Кнопка в Telegram",
-   "status": "todo",
-   "note": "",
+   "status": "done",
+   "note": "Кнопка «Карта» в личном чате с ботом",
    "added": "2026-12-15",
-   "done": null
+   "done": "2026-12-15"
   },
   {
    "id": "mem1",
