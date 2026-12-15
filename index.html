@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<title>Дорожная карта</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{
+  /* запасная тёмная тема; в Telegram перекрывается themeParams */
+  --bg:#141d29; --bg2:#1b2735; --card:#1b2735; --ink:#dbe7f4; --hint:#8ea3ba;
+  --line:#2f4258; --accent:#4f8fd6; --accent-ink:#ffffff;
+  --st-doing:#4f8fd6; --st-waiting:#e0913a; --st-todo:#8ea3ba; --st-done:#3fa56b; --st-idea:#a37fe0;
+  font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif; color:var(--ink);
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{min-height:100vh;padding:0 0 calc(24px + env(safe-area-inset-bottom))}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 14px 0}
+.top{display:flex;align-items:center;gap:10px}
+.top h1{margin:0;font-size:19px;font-weight:700;flex:1;line-height:1.2}
+.upd{font-size:12px;color:var(--hint);margin-top:2px;font-weight:400}
+.refresh{background:var(--bg2);border:1px solid var(--line);border-radius:9px;padding:8px 12px;font-size:13px;font-weight:600;color:var(--accent);white-space:nowrap}
+.refresh:active{opacity:.6}
+.refresh.busy{opacity:.5;pointer-events:none}
+
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:12px 0 10px}
+.stat{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:8px 4px 7px;text-align:center;border-top:3px solid var(--c)}
+.stat b{display:block;font-size:20px;line-height:1.1}
+.stat span{display:block;font-size:10.5px;color:var(--hint);margin-top:3px;line-height:1.15}
+
+.tabs{display:flex;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:3px;gap:3px}
+.tab{flex:1;padding:8px 4px;border-radius:8px;font-size:14px;font-weight:600;color:var(--hint)}
+.tab.on{background:var(--accent);color:var(--accent-ink)}
+.tab small{font-weight:500;opacity:.8}
+
+.chips{display:flex;gap:6px;overflow-x:auto;padding:10px 0 10px;scrollbar-width:none;border-bottom:1px solid var(--line)}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:6px 11px;font-size:13px;white-space:nowrap;color:var(--ink)}
+.chip.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+
+main{padding:4px 14px 0}
+.group{margin-top:14px}
+.gh{display:flex;align-items:baseline;gap:8px;margin:0 2px 7px;font-size:15px;font-weight:700}
+.gh .cnt{font-size:12px;font-weight:500;color:var(--hint)}
+
+.item{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:10px;padding:10px 12px;margin-bottom:7px}
+.row{display:flex;gap:10px;align-items:flex-start}
+.title{flex:1;font-size:15px;line-height:1.3;overflow-wrap:anywhere}
+.note{font-size:13px;color:var(--hint);margin-top:4px;line-height:1.35;overflow-wrap:anywhere}
+.meta{font-size:12px;color:var(--hint);margin-top:5px}
+.badge{flex:0 0 auto;font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:12px;color:var(--c);background:color-mix(in srgb,var(--c) 16%,transparent);border:1px solid color-mix(in srgb,var(--c) 45%,transparent);white-space:nowrap;margin-top:1px}
+.item.done .title{color:var(--hint);text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--hint) 60%,transparent)}
+
+details.donebox{margin:2px 0 4px}
+details.donebox summary{list-style:none;cursor:pointer;font-size:13px;color:var(--hint);padding:6px 4px;user-select:none}
+details.donebox summary::-webkit-details-marker{display:none}
+details.donebox summary:before{content:'▸ ';display:inline-block;width:14px}
+details.donebox[open] summary:before{content:'▾ '}
+
+.empty{color:var(--hint);text-align:center;padding:40px 10px;font-size:14px;line-height:1.5}
+.err{background:color-mix(in srgb,var(--st-waiting) 14%,transparent);border:1px solid var(--st-waiting);border-radius:10px;padding:12px;margin-top:14px;font-size:14px;line-height:1.4}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <h1>🗺️ Дорожная карта<div class="upd" id="upd">Загружаю…</div></h1>
+    <button class="refresh" id="refresh" type="button">⟳ Обновить</button>
+  </div>
+  <div class="stats" id="stats"></div>
+  <div class="tabs" id="tabs" role="tablist"></div>
+  <div class="chips" id="chips"></div>
+</header>
+<main id="main"></main>
+
+<script>
+'use strict';
+const tg = window.Telegram && window.Telegram.WebApp;
+const ST = {
+  waiting:{word:'Ждёт тебя', c:'var(--st-waiting)', order:0},
+  doing:  {word:'В работе',  c:'var(--st-doing)',   order:1},
+  todo:   {word:'Не начато', c:'var(--st-todo)',    order:2},
+  done:   {word:'Сделано',   c:'var(--st-done)',    order:3}
+};
+const TABS = [['tasks','Задачи'],['ideas','Идеи'],['done','Сделано']];
+let data = null, tab = 'tasks', proj = 'all';
+
+/* ---------- Telegram ---------- */
+function applyTheme(){
+  if(!tg) return;
+  const p = tg.themeParams || {}, r = document.documentElement.style;
+  const map = {bg_color:'--bg', secondary_bg_color:'--bg2', section_bg_color:'--card', text_color:'--ink',
+               hint_color:'--hint', button_color:'--accent', button_text_color:'--accent-ink', section_separator_color:'--line'};
+  for(const k in map) if(p[k]) r.setProperty(map[k], p[k]);
+  if(p.bg_color && !p.section_separator_color) r.setProperty('--line', 'color-mix(in srgb,'+(p.hint_color||'#888')+' 30%,transparent)');
+  if(p.bg_color && !p.section_bg_color && p.secondary_bg_color) r.setProperty('--card', p.secondary_bg_color);
+  if(tg.colorScheme) document.querySelector('meta[name=color-scheme]').content = tg.colorScheme;
+  try{ if(p.bg_color){ tg.setHeaderColor(p.bg_color); tg.setBackgroundColor(p.bg_color); } }catch(e){}
+}
+if(tg){
+  try{ tg.ready(); tg.expand(); }catch(e){}
+  applyTheme();
+  try{ tg.onEvent('themeChanged', applyTheme); }catch(e){}
+}
+
+/* ---------- helpers ---------- */
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const MON = ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+function fmtDay(s){ if(!s) return ''; const [y,m,d] = s.slice(0,10).split('-').map(Number); return d+' '+MON[m-1]+(y!==new Date().getFullYear()?' '+y:''); }
+function fmtUpd(s){
+  const d = new Date(s); if(isNaN(d)) return esc(s||'—');
+  return d.getDate()+' '+MON[d.getMonth()]+', '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+}
+const shortName = n => String(n).replace(/\s*\(.*\)\s*$/, '');
+const projOf = id => (data.projects.find(p => p.id === id) || {id, name:id, emoji:'📁'});
+const tasks = () => data.items.filter(i => i.type !== 'idea');
+const ideas = () => data.items.filter(i => i.type === 'idea');
+const byProj = list => proj === 'all' ? list : list.filter(i => i.project === proj);
+
+/* ---------- render ---------- */
+function stat(n, word, c){ return `<div class="stat" style="--c:${c}"><b>${n}</b><span>${word}</span></div>`; }
+function renderStats(){
+  const t = byProj(tasks()), cnt = s => t.filter(i => i.status === s).length;
+  $('stats').innerHTML =
+    stat(cnt('doing'),'в работе',ST.doing.c) + stat(cnt('waiting'),'ждут тебя',ST.waiting.c) +
+    stat(cnt('todo'),'не начато',ST.todo.c) + stat(cnt('done'),'сделано',ST.done.c) +
+    stat(byProj(ideas()).filter(i => i.status !== 'done').length,'идей','var(--st-idea)');
+}
+function renderTabs(){
+  const n = {tasks: byProj(tasks()).filter(i => i.status !== 'done').length,
+             ideas: byProj(ideas()).filter(i => i.status !== 'done').length,
+             done:  byProj(data.items).filter(i => i.status === 'done').length};
+  $('tabs').innerHTML = TABS.map(([k,w]) =>
+    `<button class="tab${k===tab?' on':''}" role="tab" aria-selected="${k===tab}" data-tab="${k}">${w} <small>${n[k]}</small></button>`).join('');
+}
+function renderChips(){
+  const used = new Set(data.items.map(i => i.project));
+  const list = [{id:'all', name:'Все', emoji:''}].concat(data.projects.filter(p => used.has(p.id)));
+  $('chips').innerHTML = list.map(p =>
+    `<button class="chip${p.id===proj?' on':''}" data-proj="${esc(p.id)}">${p.emoji?esc(p.emoji)+' ':''}${esc(shortName(p.name))}</button>`).join('');
+}
+function card(i, opts = {}){
+  const st = ST[i.status] || ST.todo;
+  const isIdea = i.type === 'idea' && i.status !== 'done';
+  const c = isIdea ? 'var(--st-idea)' : st.c;
+  const word = isIdea ? (i.status === 'todo' ? 'Идея' : st.word) : st.word;
+  const meta = [];
+  if(opts.showProj){ const p = projOf(i.project); meta.push(esc(p.emoji+' '+shortName(p.name))); }
+  if(i.status === 'done' && i.done) meta.push('сделано '+fmtDay(i.done));
+  else if(opts.showAdded && i.added) meta.push('добавлено '+fmtDay(i.added));
+  return `<div class="item${i.status==='done'?' done':''}" style="--c:${c}">
+    <div class="row"><div class="title">${esc(i.title)}</div><span class="badge" style="--c:${c}">${word}</span></div>
+    ${i.note ? `<div class="note">${esc(i.note)}</div>` : ''}
+    ${meta.length ? `<div class="meta">${meta.join(' · ')}</div>` : ''}
+  </div>`;
+}
+function groupHead(p, n){ return `<div class="gh">${esc(p.emoji)} ${esc(p.name)} <span class="cnt">${n}</span></div>`; }
+function orderedProjects(list){
+  const ids = data.projects.map(p => p.id);
+  for(const i of list) if(!ids.includes(i.project)) ids.push(i.project);
+  return ids.filter(id => list.some(i => i.project === id)).map(projOf);
+}
+function renderMain(){
+  let html = '';
+  if(tab === 'tasks'){
+    const list = byProj(tasks());
+    for(const p of orderedProjects(list)){
+      const mine = list.filter(i => i.project === p.id);
+      const open = mine.filter(i => i.status !== 'done').sort((a,b) => (ST[a.status]||ST.todo).order - (ST[b.status]||ST.todo).order);
+      const done = mine.filter(i => i.status === 'done').sort((a,b) => String(b.done).localeCompare(String(a.done)));
+      html += `<section class="group">${groupHead(p, open.length ? open.length+' в плане' : 'всё сделано')}` + open.map(i => card(i)).join('');
+      if(done.length) html += `<details class="donebox"><summary>Сделано: ${done.length}</summary>${done.map(i => card(i)).join('')}</details>`;
+      html += `</section>`;
+    }
+    if(!html) html = `<div class="empty">Задач пока нет.</div>`;
+  } else if(tab === 'ideas'){
+    const list = byProj(ideas()).filter(i => i.status !== 'done');
+    for(const p of orderedProjects(list)){
+      const mine = list.filter(i => i.project === p.id);
+      html += `<section class="group">${groupHead(p, mine.length)}${mine.map(i => card(i, {showAdded:true})).join('')}</section>`;
+    }
+    if(!html) html = `<div class="empty">Идей пока нет.<br>Скажи Jarvis — он запишет.</div>`;
+  } else {
+    const list = byProj(data.items).filter(i => i.status === 'done')
+      .sort((a,b) => String(b.done||'').localeCompare(String(a.done||'')));
+    html = `<section class="group">` + list.map(i => card(i, {showProj:true})).join('') + `</section>`;
+    if(!list.length) html = `<div class="empty">Здесь появится всё, что готово.</div>`;
+  }
+  $('main').innerHTML = html;
+}
+function render(){
+  if(!data) return;
+  if(proj !== 'all' && !data.items.some(i => i.project === proj)) proj = 'all';
+  $('upd').textContent = 'Обновлено ' + fmtUpd(data.updated);
+  renderStats(); renderTabs(); renderChips(); renderMain();
+}
+
+/* ---------- load ---------- */
+async function load(){
+  const b = $('refresh'); b.classList.add('busy');
+  try{
+    const r = await fetch('tasks.json?' + Date.now(), {cache:'no-store'});
+    if(!r.ok) throw new Error('HTTP ' + r.status);
+    const d = await r.json();
+    if(!Array.isArray(d.items) || !Array.isArray(d.projects)) throw new Error('неверный формат');
+    data = d; render();
+    try{ tg && tg.HapticFeedback && tg.HapticFeedback.impactOccurred('light'); }catch(e){}
+  }catch(e){
+    $('upd').textContent = data ? 'Не удалось обновить, показаны старые данные' : 'Не удалось загрузить';
+    if(!data) $('main').innerHTML = `<div class="err">Не получилось загрузить список (${esc(e.message)}).<br>Проверь интернет и нажми «Обновить».</div>`;
+  }finally{ b.classList.remove('busy'); }
+}
+$('refresh').onclick = load;
+$('tabs').onclick = e => { const t = e.target.closest('[data-tab]'); if(t){ tab = t.dataset.tab; render(); window.scrollTo(0,0); } };
+$('chips').onclick = e => { const c = e.target.closest('[data-proj]'); if(c){ proj = c.dataset.proj; render(); } };
+load();
+</script>
+</body>
+</html>
