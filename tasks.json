@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T05:00+03:00",
+ "updated": "2026-12-15T05:30+03:00",
  "projects": [
   {
    "id": "spx",
@@ -55,6 +55,11 @@
    "id": "img",
    "name": "Скилл: генерация картинок",
    "emoji": "🎨"
+  },
+  {
+   "id": "money",
+   "name": "Новые способы заработка",
+   "emoji": "💡"
   }
  ],
  "items": [
@@ -485,6 +490,66 @@
    "title": "Аудитор: текст, геометрия, единый дизайн пакета",
    "status": "todo",
    "note": "",
+   "added": "2026-12-15",
+   "done": null
+  },
+  {
+   "id": "mon1",
+   "project": "money",
+   "type": "task",
+   "title": "Исследование: RuStore, мини-приложения VK, озвучка книг",
+   "status": "doing",
+   "note": "Отчёт придёт в «Основу»",
+   "added": "2026-12-15",
+   "done": null
+  },
+  {
+   "id": "mon2",
+   "project": "money",
+   "type": "task",
+   "title": "Утилиты в RuStore",
+   "status": "todo",
+   "note": "Приоритет; начать после исследования",
+   "added": "2026-12-15",
+   "done": null
+  },
+  {
+   "id": "mon3",
+   "project": "money",
+   "type": "idea",
+   "title": "Бот «оживи фото»",
+   "status": "todo",
+   "note": "Оплата по QR-коду; нужна воронка",
+   "added": "2026-12-15",
+   "done": null
+  },
+  {
+   "id": "mon4",
+   "project": "money",
+   "type": "idea",
+   "title": "Личный блог «живу с ИИ-агентом»",
+   "status": "waiting",
+   "note": "Коля думает несколько дней",
+   "added": "2026-12-15",
+   "done": null
+  },
+  {
+   "id": "mon5",
+   "project": "money",
+   "type": "idea",
+   "title": "Партнёрские программы",
+   "status": "todo",
+   "note": "Нужно отдельное исследование",
+   "added": "2026-12-15",
+   "done": null
+  },
+  {
+   "id": "vid5",
+   "project": "vid",
+   "type": "task",
+   "title": "Статистика роликов и подсчёт результатов",
+   "status": "todo",
+   "note": "После автоматической выкладки",
    "added": "2026-12-15",
    "done": null
   }
