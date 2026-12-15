@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T04:07+03:00",
+ "updated": "2026-12-15T04:38+03:00",
  "projects": [
   {
    "id": "spx",
@@ -430,6 +430,16 @@
    "title": "Мониторинг заказов на биржах с готовыми откликами",
    "status": "todo",
    "note": "Jarvis находит, Коля утверждает",
+   "added": "2026-12-15",
+   "done": null
+  },
+  {
+   "id": "ai-6",
+   "project": "ai",
+   "type": "idea",
+   "title": "Продавать свои программы: SmartProxifier, Smart Proxy и др.",
+   "status": "todo",
+   "note": "Общий проект; продажи и воронку строит ИИ",
    "added": "2026-12-15",
    "done": null
   }
