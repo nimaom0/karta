@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T04:38+03:00",
+ "updated": "2026-12-15T05:00+03:00",
  "projects": [
   {
    "id": "spx",
@@ -50,6 +50,11 @@
    "id": "kw",
    "name": "Фриланс: картинки на биржах",
    "emoji": "🖼️"
+  },
+  {
+   "id": "img",
+   "name": "Скилл: генерация картинок",
+   "emoji": "🎨"
   }
  ],
  "items": [
@@ -440,6 +445,46 @@
    "title": "Продавать свои программы: SmartProxifier, Smart Proxy и др.",
    "status": "todo",
    "note": "Общий проект; продажи и воронку строит ИИ",
+   "added": "2026-12-15",
+   "done": null
+  },
+  {
+   "id": "img1",
+   "project": "img",
+   "type": "task",
+   "title": "Подключить ChatGPT по подписке",
+   "status": "waiting",
+   "note": "Вход по коду, вводит Коля",
+   "added": "2026-12-15",
+   "done": null
+  },
+  {
+   "id": "img2",
+   "project": "img",
+   "type": "task",
+   "title": "Подключить Gemini с несколькими аккаунтами Google",
+   "status": "todo",
+   "note": "Переключение при лимитах",
+   "added": "2026-12-15",
+   "done": null
+  },
+  {
+   "id": "img3",
+   "project": "img",
+   "type": "task",
+   "title": "Правила промпта (промпт в одной сессии, картинка в другой)",
+   "status": "todo",
+   "note": "",
+   "added": "2026-12-15",
+   "done": null
+  },
+  {
+   "id": "img4",
+   "project": "img",
+   "type": "task",
+   "title": "Аудитор: текст, геометрия, единый дизайн пакета",
+   "status": "todo",
+   "note": "",
    "added": "2026-12-15",
    "done": null
   }
