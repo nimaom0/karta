@@ -1,582 +1,597 @@
 {
- "updated": "2026-12-21T21:00+03:00",
- "projects": [
-  {
-   "id": "spx",
-   "name": "SmartProxifier (прокси на ПК)",
-   "emoji": "🖥️"
-  },
-  {
-   "id": "spa",
-   "name": "Smart Proxy (прокси на Android)",
-   "emoji": "📱"
-  },
-  {
-   "id": "vid",
-   "name": "Видео под ключ",
-   "emoji": "🎬"
-  },
-  {
-   "id": "kwork",
-   "name": "Кворк: картинки и оживление фото",
-   "emoji": "🖼️"
-  },
-  {
-   "id": "voice",
-   "name": "Голосовой ввод",
-   "emoji": "🎙️"
-  },
-  {
-   "id": "map",
-   "name": "Дорожная карта (эта Mini App)",
-   "emoji": "🗺️"
-  },
-  {
-   "id": "mem",
-   "name": "Память Jarvis",
-   "emoji": "🧠"
-  },
-  {
-   "id": "trash",
-   "name": "Вывоз мусора",
-   "emoji": "🚛"
-  },
-  {
-   "id": "ai",
-   "name": "ИИ-автоматизация для бизнеса",
-   "emoji": "🤖"
-  },
-  {
-   "id": "kw",
-   "name": "Фриланс: картинки на биржах",
-   "emoji": "🖼️"
-  },
-  {
-   "id": "img",
-   "name": "Скилл: генерация картинок",
-   "emoji": "🎨"
-  },
-  {
-   "id": "money",
-   "name": "Новые способы заработка",
-   "emoji": "💡"
-  },
-  {
-   "id": "talk",
-   "name": "Голосовой созвон с агентами",
-   "emoji": "📞"
-  }
- ],
- "items": [
-  {
-   "id": "spx1",
-   "project": "spx",
-   "type": "task",
-   "title": "Исправить статус прокси",
-   "status": "done",
-   "note": "Версия 1.3.1, статус по настоящему запросу через прокси",
-   "added": "2026-12-15",
-   "done": "2026-12-15"
-  },
-  {
-   "id": "spx2",
-   "project": "spx",
-   "type": "task",
-   "title": "Запустить 1.3.1 и проверить",
-   "status": "waiting",
-   "note": "Запускает Коля, согласиться на обновление",
-   "added": "2026-12-15",
-   "done": null
-  },
-  {
-   "id": "spx3",
-   "project": "spx",
-   "type": "task",
-   "title": "Пересобрать файл для сотрудников на 1.3.1",
-   "status": "todo",
-   "note": "",
-   "added": "2026-12-15",
-   "done": null
-  },
-  {
-   "id": "spx4",
-   "project": "spx",
-   "type": "task",
-   "title": "Переделать программу",
-   "status": "todo",
-   "note": "Подробности обсудить; логика общая с Android-версией",
-   "added": "2026-12-15",
-   "done": null
-  },
-  {
-   "id": "spa1",
-   "project": "spa",
-   "type": "task",
-   "title": "Переделать программу",
-   "status": "todo",
-   "note": "Та же логика, что у SmartProxifier; подробности обсудить",
-   "added": "2026-12-15",
-   "done": null
-  },
-  {
-   "id": "vid1",
-   "project": "vid",
-   "type": "task",
-   "title": "Пробный вертикальный ролик 30–45 с без выкладки",
-   "status": "todo",
-   "note": "Работаем в ветке «Видосы»",
-   "added": "2026-12-15",
-   "done": null
-  },
-  {
-   "id": "vid2",
-   "project": "vid",
-   "type": "task",
-   "title": "Выбрать тему канала и бюджет",
-   "status": "waiting",
-   "note": "",
-   "added": "2026-12-15",
-   "done": null
-  },
-  {
-   "id": "vid3",
-   "project": "vid",
-   "type": "task",
-   "title": "Автосборка ролика без CapCut",
-   "status": "todo",
-   "note": "",
-   "added": "2026-12-15",
-   "done": null
-  },
-  {
-   "id": "vid4",
-   "project": "vid",
-   "type": "task",
-   "title": "Выкладка в TikTok, YouTube, VK, Instagram",
-   "status": "todo",
-   "note": "После регламента с Колей",
-   "added": "2026-12-15",
-   "done": null
-  },
-  {
-   "id": "voice1",
-   "project": "voice",
-   "type": "task",
-   "title": "Перейти на бесплатный Whisper вместо ElevenLabs",
-   "status": "todo",
-   "note": "",
-   "added": "2026-12-15",
-   "done": null
-  },
-  {
-   "id": "voice2",
-   "project": "voice",
-   "type": "task",
-   "title": "Смягчить правку текста: сохранять структуру, порядок слов и слова-паразиты",
-   "status": "todo",
-   "note": "",
-   "added": "2026-12-15",
-   "done": null
-  },
-  {
-   "id": "map1",
-   "project": "map",
-   "type": "task",
-   "title": "Сделать Mini App",
-   "status": "done",
-   "note": "",
-   "added": "2026-12-15",
-   "done": "2026-12-15"
-  },
-  {
-   "id": "map2",
-   "project": "map",
-   "type": "task",
-   "title": "Подключить GitHub и выложить",
-   "status": "done",
-   "note": "Аккаунт nimaom0, сайт nimaom0.github.io/karta",
-   "added": "2026-12-15",
-   "done": "2026-12-15"
-  },
-  {
-   "id": "map3",
-   "project": "map",
-   "type": "task",
-   "title": "Кнопка в Telegram",
-   "status": "done",
-   "note": "Кнопка «Карта» в личном чате с ботом",
-   "added": "2026-12-15",
-   "done": "2026-12-15"
-  },
-  {
-   "id": "mem1",
-   "project": "mem",
-   "type": "task",
-   "title": "Правила работы и папка «Мои проекты»",
-   "status": "done",
-   "note": "15 папок, 47 ярлыков",
-   "added": "2026-12-15",
-   "done": "2026-12-15"
-  },
-  {
-   "id": "mem2",
-   "project": "mem",
-   "type": "task",
-   "title": "Регулярная ревизия памяти",
-   "status": "todo",
-   "note": "",
-   "added": "2026-12-15",
-   "done": null
-  },
-  {
-   "id": "mem3",
-   "project": "mem",
-   "type": "task",
-   "title": "Подключить Obsidian",
-   "status": "todo",
-   "note": "Подключает Коля позже",
-   "added": "2026-12-15",
-   "done": null
-  },
-  {
-   "id": "i1",
-   "project": "trash",
-   "type": "idea",
-   "title": "Расшифровка звонков с записью в таблицу",
-   "status": "todo",
-   "note": "",
-   "added": "2026-12-15",
-   "done": null
-  },
-  {
-   "id": "i2",
-   "project": "trash",
-   "type": "idea",
-   "title": "Карта исполнителей",
-   "status": "todo",
-   "note": "",
-   "added": "2026-12-15",
-   "done": null
-  },
-  {
-   "id": "i3",
-   "project": "trash",
-   "type": "idea",
-   "title": "Общение с исполнителями через ИИ",
-   "status": "todo",
-   "note": "",
-   "added": "2026-12-15",
-   "done": null
-  },
-  {
-   "id": "i4",
-   "project": "ai",
-   "type": "idea",
-   "title": "Первый клиент бесплатно, оплата если система заработает",
-   "status": "todo",
-   "note": "",
-   "added": "2026-12-15",
-   "done": null
-  },
-  {
-   "id": "i5",
-   "project": "vid",
-   "type": "idea",
-   "title": "Отдельный агент для видео, когда конвейер заработает",
-   "status": "todo",
-   "note": "",
-   "added": "2026-12-15",
-   "done": null
-  },
-  {
-   "id": "kw1",
-   "project": "kw",
-   "type": "task",
-   "title": "Профиль Dolphin JOB2 с прокси от JOB",
-   "status": "done",
-   "note": "id 909531629",
-   "added": "2026-12-15",
-   "done": "2026-12-15"
-  },
-  {
-   "id": "kw2",
-   "project": "kw",
-   "type": "task",
-   "title": "Почта, телефон, Google-таблица доступов",
-   "status": "done",
-   "note": "Почта и номер есть, таблица ImgCwork с листом «Сравнение»",
-   "added": "2026-12-15",
-   "done": "2026-12-15"
-  },
-  {
-   "id": "kw3",
-   "project": "kw",
-   "type": "task",
-   "title": "Регистрация на биржах",
-   "status": "done",
-   "note": "FL.ru, Freelance.ru, Kwork, Workzilla",
-   "added": "2026-12-15",
-   "done": "2026-12-15"
-  },
-  {
-   "id": "kw4",
-   "project": "kw",
-   "type": "task",
-   "title": "Разведка конкурентов: 5-10 запросов × 15-20 продавцов",
-   "status": "done",
-   "note": "Kwork, FL.ru, Freelance.ru, 99uslug; итог в ANALIZ.md",
-   "added": "2026-12-15",
-   "done": "2026-12-15"
-  },
-  {
-   "id": "kw5",
-   "project": "kw",
-   "type": "task",
-   "title": "Условия размещения и объявления (тексты, обложки)",
-   "status": "doing",
-   "note": "Портфолио готово, 2 объявления на Freelance.ru; FL.ru ждёт самозанятость, Kwork последним",
-   "added": "2026-12-15",
-   "done": null
-  },
-  {
-   "id": "kw6",
-   "project": "kw",
-   "type": "task",
-   "title": "Запуск кампании и отслеживание по кабинетам",
-   "status": "doing",
-   "note": "Отслеживание начато: tracking.csv",
-   "added": "2026-12-15",
-   "done": null
-  },
-  {
-   "id": "kw7",
-   "project": "kw",
-   "type": "task",
-   "title": "Ответы клиентам и генерация по заказам",
-   "status": "todo",
-   "note": "После регламента с Колей",
-   "added": "2026-12-15",
-   "done": null
-  },
-  {
-   "id": "kw8",
-   "project": "kw",
-   "type": "idea",
-   "title": "Avito: отдельный навык",
-   "status": "todo",
-   "note": "Подключаем с Колей позже",
-   "added": "2026-12-15",
-   "done": null
-  },
-  {
-   "id": "kwork-1",
-   "project": "kwork",
-   "type": "task",
-   "title": "Зарегистрироваться на биржах фриланса",
-   "status": "todo",
-   "note": "Kwork и другие; ведём в ветке «Кворк Картинки»",
-   "added": "2026-12-15",
-   "done": null
-  },
-  {
-   "id": "kwork-2",
-   "project": "kwork",
-   "type": "task",
-   "title": "Услуги: генерация картинок и оживление фото",
-   "status": "todo",
-   "note": "ChatGPT, Gemini, позже Higgsfield",
-   "added": "2026-12-15",
-   "done": null
-  },
-  {
-   "id": "vid-1",
-   "project": "vid",
-   "type": "task",
-   "title": "20 пробных генераций к утру",
-   "status": "doing",
-   "note": "Идёт в ветке «Видосы»",
-   "added": "2026-12-15",
-   "done": null
-  },
-  {
-   "id": "ai-1",
-   "project": "ai",
-   "type": "idea",
-   "title": "Сайты для малого бизнеса по готовому демо",
-   "status": "todo",
-   "note": "Проект WebSite, лиды из 2ГИС",
-   "added": "2026-12-15",
-   "done": null
-  },
-  {
-   "id": "ai-2",
-   "project": "ai",
-   "type": "idea",
-   "title": "Ведение Авито под ключ для чужого бизнеса",
-   "status": "todo",
-   "note": "Опыт бухгалтерии и мусора",
-   "added": "2026-12-15",
-   "done": null
-  },
-  {
-   "id": "ai-3",
-   "project": "ai",
-   "type": "idea",
-   "title": "Расшифровка звонков и выжимка в таблицу как услуга",
-   "status": "todo",
-   "note": "Запись звонков уже есть",
-   "added": "2026-12-15",
-   "done": null
-  },
-  {
-   "id": "ai-4",
-   "project": "ai",
-   "type": "idea",
-   "title": "Telegram-боты и Mini App для малого бизнеса",
-   "status": "todo",
-   "note": "Запись, прайс, заявки",
-   "added": "2026-12-15",
-   "done": null
-  },
-  {
-   "id": "ai-5",
-   "project": "ai",
-   "type": "idea",
-   "title": "Мониторинг заказов на биржах с готовыми откликами",
-   "status": "todo",
-   "note": "Jarvis находит, Коля утверждает",
-   "added": "2026-12-15",
-   "done": null
-  },
-  {
-   "id": "ai-6",
-   "project": "ai",
-   "type": "idea",
-   "title": "Продавать свои программы: SmartProxifier, Smart Proxy и др.",
-   "status": "todo",
-   "note": "Общий проект; продажи и воронку строит ИИ",
-   "added": "2026-12-15",
-   "done": null
-  },
-  {
-   "id": "img1",
-   "project": "img",
-   "type": "task",
-   "title": "Подключить ChatGPT по подписке",
-   "status": "waiting",
-   "note": "Вход по коду, вводит Коля",
-   "added": "2026-12-15",
-   "done": null
-  },
-  {
-   "id": "img2",
-   "project": "img",
-   "type": "task",
-   "title": "Подключить Gemini с несколькими аккаунтами Google",
-   "status": "todo",
-   "note": "Переключение при лимитах",
-   "added": "2026-12-15",
-   "done": null
-  },
-  {
-   "id": "img3",
-   "project": "img",
-   "type": "task",
-   "title": "Правила промпта (промпт в одной сессии, картинка в другой)",
-   "status": "todo",
-   "note": "",
-   "added": "2026-12-15",
-   "done": null
-  },
-  {
-   "id": "img4",
-   "project": "img",
-   "type": "task",
-   "title": "Аудитор: текст, геометрия, единый дизайн пакета",
-   "status": "todo",
-   "note": "",
-   "added": "2026-12-15",
-   "done": null
-  },
-  {
-   "id": "mon1",
-   "project": "money",
-   "type": "task",
-   "title": "Исследование: RuStore, мини-приложения VK, озвучка книг",
-   "status": "done",
-   "note": "Итог: RuStore первым, VK вторым, озвучку книг не брать",
-   "added": "2026-12-15",
-   "done": "2026-12-15"
-  },
-  {
-   "id": "mon2",
-   "project": "money",
-   "type": "task",
-   "title": "Утилиты в RuStore",
-   "status": "todo",
-   "note": "Приоритет; предложение: начать с графика смен",
-   "added": "2026-12-15",
-   "done": null
-  },
-  {
-   "id": "mon3",
-   "project": "money",
-   "type": "idea",
-   "title": "Бот «оживи фото»",
-   "status": "todo",
-   "note": "Оплата по QR-коду; нужна воронка",
-   "added": "2026-12-15",
-   "done": null
-  },
-  {
-   "id": "mon4",
-   "project": "money",
-   "type": "idea",
-   "title": "Личный блог «живу с ИИ-агентом»",
-   "status": "waiting",
-   "note": "Коля думает несколько дней",
-   "added": "2026-12-15",
-   "done": null
-  },
-  {
-   "id": "mon5",
-   "project": "money",
-   "type": "idea",
-   "title": "Партнёрские программы",
-   "status": "todo",
-   "note": "Нужно отдельное исследование",
-   "added": "2026-12-15",
-   "done": null
-  },
-  {
-   "id": "vid5",
-   "project": "vid",
-   "type": "task",
-   "title": "Статистика роликов и подсчёт результатов",
-   "status": "todo",
-   "note": "После автоматической выкладки",
-   "added": "2026-12-15",
-   "done": null
-  },
-  {
-   "id": "mon6",
-   "project": "money",
-   "type": "task",
-   "title": "Подтвердить аккаунт RuStore до 22 декабря",
-   "status": "waiting",
-   "note": "Если аккаунт уже есть; вход через Госуслуги",
-   "added": "2026-12-15",
-   "done": null
-  },
-  {
-   "id": "talk1",
-   "project": "talk",
-   "type": "idea",
-   "title": "Голосом разговаривать с Jarvis и другими агентами (быстрая модель говорит, Opus думает)",
-   "status": "todo",
-   "note": "В OpenClaw уже есть Talk с agent-consult. Нужен голосовой ключ (Gemini Live или OpenAI). Потом: общая планёрка агентов в голосовом канале Discord",
-   "added": "2026-12-21",
-   "done": null
-  }
- ]
+  "updated": "2026-12-27T03:15+03:00",
+  "projects": [
+    {
+      "id": "spx",
+      "name": "SmartProxifier (прокси на ПК)",
+      "emoji": "🖥️"
+    },
+    {
+      "id": "spa",
+      "name": "Smart Proxy (прокси на Android)",
+      "emoji": "📱"
+    },
+    {
+      "id": "vid",
+      "name": "Видео под ключ",
+      "emoji": "🎬"
+    },
+    {
+      "id": "kwork",
+      "name": "Кворк: картинки и оживление фото",
+      "emoji": "🖼️"
+    },
+    {
+      "id": "voice",
+      "name": "Голосовой ввод",
+      "emoji": "🎙️"
+    },
+    {
+      "id": "map",
+      "name": "Дорожная карта (эта Mini App)",
+      "emoji": "🗺️"
+    },
+    {
+      "id": "mem",
+      "name": "Память Jarvis",
+      "emoji": "🧠"
+    },
+    {
+      "id": "trash",
+      "name": "Вывоз мусора",
+      "emoji": "🚛"
+    },
+    {
+      "id": "ai",
+      "name": "ИИ-автоматизация для бизнеса",
+      "emoji": "🤖"
+    },
+    {
+      "id": "kw",
+      "name": "Фриланс: картинки на биржах",
+      "emoji": "🖼️"
+    },
+    {
+      "id": "img",
+      "name": "Скилл: генерация картинок",
+      "emoji": "🎨"
+    },
+    {
+      "id": "money",
+      "name": "Новые способы заработка",
+      "emoji": "💡"
+    },
+    {
+      "id": "talk",
+      "name": "Голосовой созвон с агентами",
+      "emoji": "📞"
+    },
+    {
+      "id": "testruk",
+      "name": "Тест для руководителя",
+      "emoji": "🧪"
+    }
+  ],
+  "items": [
+    {
+      "id": "spx1",
+      "project": "spx",
+      "type": "task",
+      "title": "Исправить статус прокси",
+      "status": "done",
+      "note": "Версия 1.3.1, статус по настоящему запросу через прокси",
+      "added": "2026-12-15",
+      "done": "2026-12-15"
+    },
+    {
+      "id": "spx2",
+      "project": "spx",
+      "type": "task",
+      "title": "Запустить 1.3.1 и проверить",
+      "status": "waiting",
+      "note": "Запускает Коля, согласиться на обновление",
+      "added": "2026-12-15",
+      "done": null
+    },
+    {
+      "id": "spx3",
+      "project": "spx",
+      "type": "task",
+      "title": "Пересобрать файл для сотрудников на 1.3.1",
+      "status": "todo",
+      "note": "",
+      "added": "2026-12-15",
+      "done": null
+    },
+    {
+      "id": "spx4",
+      "project": "spx",
+      "type": "task",
+      "title": "Переделать программу",
+      "status": "todo",
+      "note": "Подробности обсудить; логика общая с Android-версией",
+      "added": "2026-12-15",
+      "done": null
+    },
+    {
+      "id": "spa1",
+      "project": "spa",
+      "type": "task",
+      "title": "Переделать программу",
+      "status": "todo",
+      "note": "Та же логика, что у SmartProxifier; подробности обсудить",
+      "added": "2026-12-15",
+      "done": null
+    },
+    {
+      "id": "vid1",
+      "project": "vid",
+      "type": "task",
+      "title": "Пробный вертикальный ролик 30–45 с без выкладки",
+      "status": "todo",
+      "note": "Работаем в ветке «Видосы»",
+      "added": "2026-12-15",
+      "done": null
+    },
+    {
+      "id": "vid2",
+      "project": "vid",
+      "type": "task",
+      "title": "Выбрать тему канала и бюджет",
+      "status": "waiting",
+      "note": "",
+      "added": "2026-12-15",
+      "done": null
+    },
+    {
+      "id": "vid3",
+      "project": "vid",
+      "type": "task",
+      "title": "Автосборка ролика без CapCut",
+      "status": "todo",
+      "note": "",
+      "added": "2026-12-15",
+      "done": null
+    },
+    {
+      "id": "vid4",
+      "project": "vid",
+      "type": "task",
+      "title": "Выкладка в TikTok, YouTube, VK, Instagram",
+      "status": "todo",
+      "note": "После регламента с Колей",
+      "added": "2026-12-15",
+      "done": null
+    },
+    {
+      "id": "voice1",
+      "project": "voice",
+      "type": "task",
+      "title": "Перейти на бесплатный Whisper вместо ElevenLabs",
+      "status": "todo",
+      "note": "",
+      "added": "2026-12-15",
+      "done": null
+    },
+    {
+      "id": "voice2",
+      "project": "voice",
+      "type": "task",
+      "title": "Смягчить правку текста: сохранять структуру, порядок слов и слова-паразиты",
+      "status": "todo",
+      "note": "",
+      "added": "2026-12-15",
+      "done": null
+    },
+    {
+      "id": "map1",
+      "project": "map",
+      "type": "task",
+      "title": "Сделать Mini App",
+      "status": "done",
+      "note": "",
+      "added": "2026-12-15",
+      "done": "2026-12-15"
+    },
+    {
+      "id": "map2",
+      "project": "map",
+      "type": "task",
+      "title": "Подключить GitHub и выложить",
+      "status": "done",
+      "note": "Аккаунт nimaom0, сайт nimaom0.github.io/karta",
+      "added": "2026-12-15",
+      "done": "2026-12-15"
+    },
+    {
+      "id": "map3",
+      "project": "map",
+      "type": "task",
+      "title": "Кнопка в Telegram",
+      "status": "done",
+      "note": "Кнопка «Карта» в личном чате с ботом",
+      "added": "2026-12-15",
+      "done": "2026-12-15"
+    },
+    {
+      "id": "mem1",
+      "project": "mem",
+      "type": "task",
+      "title": "Правила работы и папка «Мои проекты»",
+      "status": "done",
+      "note": "15 папок, 47 ярлыков",
+      "added": "2026-12-15",
+      "done": "2026-12-15"
+    },
+    {
+      "id": "mem2",
+      "project": "mem",
+      "type": "task",
+      "title": "Регулярная ревизия памяти",
+      "status": "todo",
+      "note": "",
+      "added": "2026-12-15",
+      "done": null
+    },
+    {
+      "id": "mem3",
+      "project": "mem",
+      "type": "task",
+      "title": "Подключить Obsidian",
+      "status": "todo",
+      "note": "Подключает Коля позже",
+      "added": "2026-12-15",
+      "done": null
+    },
+    {
+      "id": "i1",
+      "project": "trash",
+      "type": "idea",
+      "title": "Расшифровка звонков с записью в таблицу",
+      "status": "todo",
+      "note": "",
+      "added": "2026-12-15",
+      "done": null
+    },
+    {
+      "id": "i2",
+      "project": "trash",
+      "type": "idea",
+      "title": "Карта исполнителей",
+      "status": "todo",
+      "note": "",
+      "added": "2026-12-15",
+      "done": null
+    },
+    {
+      "id": "i3",
+      "project": "trash",
+      "type": "idea",
+      "title": "Общение с исполнителями через ИИ",
+      "status": "todo",
+      "note": "",
+      "added": "2026-12-15",
+      "done": null
+    },
+    {
+      "id": "i4",
+      "project": "ai",
+      "type": "idea",
+      "title": "Первый клиент бесплатно, оплата если система заработает",
+      "status": "todo",
+      "note": "",
+      "added": "2026-12-15",
+      "done": null
+    },
+    {
+      "id": "i5",
+      "project": "vid",
+      "type": "idea",
+      "title": "Отдельный агент для видео, когда конвейер заработает",
+      "status": "todo",
+      "note": "",
+      "added": "2026-12-15",
+      "done": null
+    },
+    {
+      "id": "kw1",
+      "project": "kw",
+      "type": "task",
+      "title": "Профиль Dolphin JOB2 с прокси от JOB",
+      "status": "done",
+      "note": "id 909531629",
+      "added": "2026-12-15",
+      "done": "2026-12-15"
+    },
+    {
+      "id": "kw2",
+      "project": "kw",
+      "type": "task",
+      "title": "Почта, телефон, Google-таблица доступов",
+      "status": "done",
+      "note": "Почта и номер есть, таблица ImgCwork с листом «Сравнение»",
+      "added": "2026-12-15",
+      "done": "2026-12-15"
+    },
+    {
+      "id": "kw3",
+      "project": "kw",
+      "type": "task",
+      "title": "Регистрация на биржах",
+      "status": "done",
+      "note": "FL.ru, Freelance.ru, Kwork, Workzilla",
+      "added": "2026-12-15",
+      "done": "2026-12-15"
+    },
+    {
+      "id": "kw4",
+      "project": "kw",
+      "type": "task",
+      "title": "Разведка конкурентов: 5-10 запросов × 15-20 продавцов",
+      "status": "done",
+      "note": "Kwork, FL.ru, Freelance.ru, 99uslug; итог в ANALIZ.md",
+      "added": "2026-12-15",
+      "done": "2026-12-15"
+    },
+    {
+      "id": "kw5",
+      "project": "kw",
+      "type": "task",
+      "title": "Условия размещения и объявления (тексты, обложки)",
+      "status": "doing",
+      "note": "Портфолио готово, 2 объявления на Freelance.ru; FL.ru ждёт самозанятость, Kwork последним",
+      "added": "2026-12-15",
+      "done": null
+    },
+    {
+      "id": "kw6",
+      "project": "kw",
+      "type": "task",
+      "title": "Запуск кампании и отслеживание по кабинетам",
+      "status": "doing",
+      "note": "Отслеживание начато: tracking.csv",
+      "added": "2026-12-15",
+      "done": null
+    },
+    {
+      "id": "kw7",
+      "project": "kw",
+      "type": "task",
+      "title": "Ответы клиентам и генерация по заказам",
+      "status": "todo",
+      "note": "После регламента с Колей",
+      "added": "2026-12-15",
+      "done": null
+    },
+    {
+      "id": "kw8",
+      "project": "kw",
+      "type": "idea",
+      "title": "Avito: отдельный навык",
+      "status": "todo",
+      "note": "Подключаем с Колей позже",
+      "added": "2026-12-15",
+      "done": null
+    },
+    {
+      "id": "kwork-1",
+      "project": "kwork",
+      "type": "task",
+      "title": "Зарегистрироваться на биржах фриланса",
+      "status": "todo",
+      "note": "Kwork и другие; ведём в ветке «Кворк Картинки»",
+      "added": "2026-12-15",
+      "done": null
+    },
+    {
+      "id": "kwork-2",
+      "project": "kwork",
+      "type": "task",
+      "title": "Услуги: генерация картинок и оживление фото",
+      "status": "todo",
+      "note": "ChatGPT, Gemini, позже Higgsfield",
+      "added": "2026-12-15",
+      "done": null
+    },
+    {
+      "id": "vid-1",
+      "project": "vid",
+      "type": "task",
+      "title": "20 пробных генераций к утру",
+      "status": "doing",
+      "note": "Идёт в ветке «Видосы»",
+      "added": "2026-12-15",
+      "done": null
+    },
+    {
+      "id": "ai-1",
+      "project": "ai",
+      "type": "idea",
+      "title": "Сайты для малого бизнеса по готовому демо",
+      "status": "todo",
+      "note": "Проект WebSite, лиды из 2ГИС",
+      "added": "2026-12-15",
+      "done": null
+    },
+    {
+      "id": "ai-2",
+      "project": "ai",
+      "type": "idea",
+      "title": "Ведение Авито под ключ для чужого бизнеса",
+      "status": "todo",
+      "note": "Опыт бухгалтерии и мусора",
+      "added": "2026-12-15",
+      "done": null
+    },
+    {
+      "id": "ai-3",
+      "project": "ai",
+      "type": "idea",
+      "title": "Расшифровка звонков и выжимка в таблицу как услуга",
+      "status": "todo",
+      "note": "Запись звонков уже есть",
+      "added": "2026-12-15",
+      "done": null
+    },
+    {
+      "id": "ai-4",
+      "project": "ai",
+      "type": "idea",
+      "title": "Telegram-боты и Mini App для малого бизнеса",
+      "status": "todo",
+      "note": "Запись, прайс, заявки",
+      "added": "2026-12-15",
+      "done": null
+    },
+    {
+      "id": "ai-5",
+      "project": "ai",
+      "type": "idea",
+      "title": "Мониторинг заказов на биржах с готовыми откликами",
+      "status": "todo",
+      "note": "Jarvis находит, Коля утверждает",
+      "added": "2026-12-15",
+      "done": null
+    },
+    {
+      "id": "ai-6",
+      "project": "ai",
+      "type": "idea",
+      "title": "Продавать свои программы: SmartProxifier, Smart Proxy и др.",
+      "status": "todo",
+      "note": "Общий проект; продажи и воронку строит ИИ",
+      "added": "2026-12-15",
+      "done": null
+    },
+    {
+      "id": "img1",
+      "project": "img",
+      "type": "task",
+      "title": "Подключить ChatGPT по подписке",
+      "status": "waiting",
+      "note": "Вход по коду, вводит Коля",
+      "added": "2026-12-15",
+      "done": null
+    },
+    {
+      "id": "img2",
+      "project": "img",
+      "type": "task",
+      "title": "Подключить Gemini с несколькими аккаунтами Google",
+      "status": "todo",
+      "note": "Переключение при лимитах",
+      "added": "2026-12-15",
+      "done": null
+    },
+    {
+      "id": "img3",
+      "project": "img",
+      "type": "task",
+      "title": "Правила промпта (промпт в одной сессии, картинка в другой)",
+      "status": "todo",
+      "note": "",
+      "added": "2026-12-15",
+      "done": null
+    },
+    {
+      "id": "img4",
+      "project": "img",
+      "type": "task",
+      "title": "Аудитор: текст, геометрия, единый дизайн пакета",
+      "status": "todo",
+      "note": "",
+      "added": "2026-12-15",
+      "done": null
+    },
+    {
+      "id": "mon1",
+      "project": "money",
+      "type": "task",
+      "title": "Исследование: RuStore, мини-приложения VK, озвучка книг",
+      "status": "done",
+      "note": "Итог: RuStore первым, VK вторым, озвучку книг не брать",
+      "added": "2026-12-15",
+      "done": "2026-12-15"
+    },
+    {
+      "id": "mon2",
+      "project": "money",
+      "type": "task",
+      "title": "Утилиты в RuStore",
+      "status": "todo",
+      "note": "Приоритет; предложение: начать с графика смен",
+      "added": "2026-12-15",
+      "done": null
+    },
+    {
+      "id": "mon3",
+      "project": "money",
+      "type": "idea",
+      "title": "Бот «оживи фото»",
+      "status": "todo",
+      "note": "Оплата по QR-коду; нужна воронка",
+      "added": "2026-12-15",
+      "done": null
+    },
+    {
+      "id": "mon4",
+      "project": "money",
+      "type": "idea",
+      "title": "Личный блог «живу с ИИ-агентом»",
+      "status": "waiting",
+      "note": "Коля думает несколько дней",
+      "added": "2026-12-15",
+      "done": null
+    },
+    {
+      "id": "mon5",
+      "project": "money",
+      "type": "idea",
+      "title": "Партнёрские программы",
+      "status": "todo",
+      "note": "Нужно отдельное исследование",
+      "added": "2026-12-15",
+      "done": null
+    },
+    {
+      "id": "vid5",
+      "project": "vid",
+      "type": "task",
+      "title": "Статистика роликов и подсчёт результатов",
+      "status": "todo",
+      "note": "После автоматической выкладки",
+      "added": "2026-12-15",
+      "done": null
+    },
+    {
+      "id": "mon6",
+      "project": "money",
+      "type": "task",
+      "title": "Подтвердить аккаунт RuStore до 22 декабря",
+      "status": "waiting",
+      "note": "Если аккаунт уже есть; вход через Госуслуги",
+      "added": "2026-12-15",
+      "done": null
+    },
+    {
+      "id": "talk1",
+      "project": "talk",
+      "type": "idea",
+      "title": "Голосом разговаривать с Jarvis и другими агентами (быстрая модель говорит, Opus думает)",
+      "status": "todo",
+      "note": "В OpenClaw уже есть Talk с agent-consult. Нужен голосовой ключ (Gemini Live или OpenAI). Потом: общая планёрка агентов в голосовом канале Discord",
+      "added": "2026-12-21",
+      "done": null
+    },
+    {
+      "id": "testruk1",
+      "project": "testruk",
+      "type": "idea",
+      "title": "Продавать через HR: откликаться прямо на вакансии и предлагать тест",
+      "status": "todo",
+      "note": "Первая идея Коли. Тест для руководителя: проверка сотрудников и кандидатов на вакансии. Ветка TestMerebiom",
+      "added": "2026-12-27",
+      "done": null
+    }
+  ]
 }
